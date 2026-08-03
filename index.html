@@ -15,7 +15,7 @@
 
         body {
             font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #ffd1ff 0%, #fae1ff 40%, #e0c3fc 100%);
+            background: linear-gradient(135deg, #d1efff 0%, #e1f6ff 40%, #c3fce0 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -28,36 +28,9 @@
             max-width: 800px;
             background: rgba(255, 255, 255, 0.95);
             border-radius: 24px;
-            box-shadow: 0 15px 35px rgba(230, 190, 255, 0.4);
+            box-shadow: 0 15px 35px rgba(190, 230, 255, 0.4);
             padding: 40px;
             border: 3px solid #fff;
-            animation: fadeZoomIn 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
-        }
-
-        @keyframes fadeZoomIn {
-            from {
-                opacity: 0;
-                transform: scale(0.95) translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
-        }
-
-        @keyframes slideUpFade {
-            from {
-                opacity: 0;
-                transform: translateY(15px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .start-screen, .question-section, .results-container, .header {
-            animation: slideUpFade 0.4s ease-out forwards;
         }
 
         .header {
@@ -67,7 +40,7 @@
         .progress-bar {
             width: 100%;
             height: 10px;
-            background: #ffe4e1;
+            background: #e1f0ff;
             border-radius: 5px;
             overflow: hidden;
             margin-bottom: 20px;
@@ -75,14 +48,14 @@
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            background: linear-gradient(90deg, #9adeff 0%, #cffef0 99%, #cffef0 100%);
             transition: width 0.3s ease;
             border-radius: 5px;
         }
 
         .progress-text {
             font-size: 15px;
-            color: #ff758c;
+            color: #75caff;
             text-align: right;
             font-weight: 600;
         }
@@ -93,7 +66,7 @@
 
         .question-number {
             font-size: 13px;
-            color: #ff9a9e;
+            color: #9adeff;
             margin-bottom: 8px;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -103,7 +76,7 @@
         .question-text {
             font-size: 20px;
             font-weight: 700;
-            color: #d1495b;
+            color: #499bd1;
             margin-bottom: 25px;
             line-height: 1.5;
         }
@@ -118,7 +91,7 @@
             display: flex;
             align-items: flex-start;
             padding: 16px;
-            border: 2px solid #ffe4e1;
+            border: 2px solid #e1f0ff;
             border-radius: 16px;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -127,8 +100,8 @@
         }
 
         .option:hover {
-            border-color: #ffb7b2;
-            background: #fff0f5;
+            border-color: #90e0ef;
+            background: #f0f8ff;
             transform: translateY(-2px);
         }
 
@@ -138,7 +111,7 @@
             margin-right: 16px;
             margin-top: 2px;
             cursor: pointer;
-            accent-color: #ff9a9e;
+            accent-color: #9adeff;
             flex-shrink: 0;
         }
 
@@ -151,9 +124,9 @@
         }
 
         .option.selected {
-            border-color: #ff9a9e;
-            background: #fff0f5;
-            box-shadow: 0 4px 12px rgba(255, 154, 158, 0.2);
+            border-color: #9adeff;
+            background: #f0f8ff;
+            box-shadow: 0 4px 12px rgba(154, 222, 255, 0.2);
         }
 
         .controls {
@@ -174,25 +147,25 @@
         }
 
         .btn-prev {
-            background: #fff0f5;
-            color: #ff9a9e;
+            background: #f0f8ff;
+            color: #9adeff;
         }
 
         .btn-prev:hover:not(:disabled) {
-            background: #ffe4e1;
+            background: #e1f0ff;
             transform: translateY(-2px);
         }
 
         .btn-next {
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
-            color: #d1495b;
+            background: linear-gradient(135deg, #9adeff 0%, #cffef0 100%);
+            color: #499bd1;
             flex: 1;
-            box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4);
+            box-shadow: 0 4px 15px rgba(154, 222, 255, 0.4);
         }
 
         .btn-next:hover:not(:disabled) {
             transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(255, 154, 158, 0.6);
+            box-shadow: 0 8px 25px rgba(154, 222, 255, 0.6);
         }
 
         button:disabled {
@@ -209,17 +182,17 @@
         .results-title {
             font-size: 34px;
             font-weight: 700;
-            color: #ff758c;
+            color: #75caff;
             margin-bottom: 30px;
         }
 
         .score-display {
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
-            color: #d1495b;
+            background: linear-gradient(135deg, #9adeff 0%, #cffef0 100%);
+            color: #499bd1;
             padding: 40px;
             border-radius: 24px;
             margin-bottom: 40px;
-            box-shadow: 0 10px 25px rgba(255, 154, 158, 0.3);
+            box-shadow: 0 10px 25px rgba(154, 222, 255, 0.3);
         }
 
         .score-number {
@@ -284,9 +257,9 @@
             overflow-y: auto;
             margin: 30px 0;
             padding: 20px;
-            background: #fff5f8;
+            background: #f5faff;
             border-radius: 16px;
-            border: 1px solid #ffe4e1;
+            border: 1px solid #e1f0ff;
         }
 
         .review-item {
@@ -298,13 +271,13 @@
         }
 
         .review-item.incorrect {
-            border: 2px solid #fecaca;
+            border: 2px solid #caf0fe;
         }
 
         .review-question {
             font-weight: 700;
             margin-bottom: 8px;
-            color: #d1495b;
+            color: #499bd1;
             font-size: 15px;
         }
 
@@ -314,17 +287,17 @@
         }
 
         .btn-restart {
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
-            color: #d1495b;
+            background: linear-gradient(135deg, #9adeff 0%, #cffef0 100%);
+            color: #499bd1;
             padding: 16px 45px;
             width: auto;
-            box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4);
+            box-shadow: 0 4px 15px rgba(154, 222, 255, 0.4);
             margin-top: 10px;
         }
 
         .btn-restart:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(255, 154, 158, 0.6);
+            box-shadow: 0 8px 25px rgba(154, 222, 255, 0.6);
         }
 
         .start-screen {
@@ -334,7 +307,7 @@
         .start-screen h1 {
             font-size: 32px;
             margin-bottom: 20px;
-            color: #ff758c;
+            color: #75caff;
         }
 
         .start-screen p {
@@ -562,9 +535,9 @@
             if (!quizStarted) {
                 app.innerHTML = `
                     <div class="start-screen">
-                        <h1>🌸 Chúc người đẹp ôn tốt nhó  🌸</h1>
-                        <p>Tổng cộng ${questionsData.length} câu hỏi 🧸<br><small style="color:#ff9a9e;">Chúc ẻm may mắn  ✨</small></p>
-                        <button class="btn-restart" onclick="startQuiz()">Bắt Đầu Thi 💖</button>
+                        <h1>🦋 Chúc người đẹp ôn tốt nhó  🦋</h1>
+                        <p>Tổng cộng ${questionsData.length} câu hỏi 🐳<br><small style="color:#9adeff;">Chúc ẻm may mắn  ✨</small></p>
+                        <button class="btn-restart" onclick="startQuiz()">Bắt Đầu Thi 🩵</button>
                     </div>
                 `;
                 return;
@@ -575,7 +548,7 @@
             if (currentQuestion >= shuffledQuestions.length) {
                 // Results screen
                 const percentage = Math.round((results.correct / results.total) * 100);
-                let reviewHTML = '<div class="review-section"><h3 style="margin-bottom: 20px; color: #ff758c; text-align: center;">Chi Tiết Các Câu Sai 💔</h3>';
+                let reviewHTML = '<div class="review-section"><h3 style="margin-bottom: 20px; color: #75caff; text-align: center;">Chi Tiết Các Câu Sai 🌧️</h3>';
                 let hasIncorrect = false;
 
                 shuffledQuestions.forEach((q, idx) => {
@@ -615,7 +588,7 @@
                 });
 
                 if (!hasIncorrect) {
-                    reviewHTML += '<div style="text-align: center; padding: 20px; color: #ff758c; font-weight: 700; font-size: 18px;">Chúc mừng bé yêu! Em đã trả lời đúng tất cả các câu hỏi nhaaa 🥰🎉💖</div>';
+                    reviewHTML += '<div style="text-align: center; padding: 20px; color: #75caff; font-weight: 700; font-size: 18px;">Chúc mừng bé yêu! Em đã trả lời đúng tất cả các câu hỏi nhaaa 🥰🎉🩵</div>';
                 }
 
                 reviewHTML += '</div>';
@@ -625,7 +598,7 @@
                         <h2 class="results-title">Kết Quả Bài Thi 🎉</h2>
                         <div class="score-display">
                             <div class="score-number">${percentage}%</div>
-                            <div class="score-label">Điểm của bé 💝</div>
+                            <div class="score-label">Điểm của bé 🩵</div>
                         </div>
                         <div class="results-details">
                             <div class="result-card correct">
@@ -638,7 +611,7 @@
                             </div>
                         </div>
                         ${reviewHTML}
-                        <button class="btn-restart" onclick="restartQuiz()">Làm Lại Nhé 🥺💖</button>
+                        <button class="btn-restart" onclick="restartQuiz()">Làm Lại Nhé 🥺🩵</button>
                     </div>
                 `;
                 return;
@@ -667,7 +640,7 @@
                     <div class="progress-text">Câu ${currentQuestion + 1}/${shuffledQuestions.length} 🎀</div>
                 </div>
                 <div class="question-section">
-                    <div class="question-number">Câu số ${currentQuestion + 1} 🧸</div>
+                    <div class="question-number">Câu số ${currentQuestion + 1} 🐳</div>
                     <div class="question-text">${question.text}</div>
                     <div class="options">
                         ${optionsHTML}
@@ -676,8 +649,8 @@
                 <div class="controls">
                     <button class="btn-prev" onclick="prevQuestion()" ${currentQuestion === 0 ? 'disabled' : ''}>☁️ Trước</button>
                     ${currentQuestion === shuffledQuestions.length - 1 ?
-                    `<button class="btn-next" onclick="finishQuiz()">Nộp Bài 💌</button>` :
-                    `<button class="btn-next" onclick="nextQuestion()">Tiếp Theo 🌸</button>`
+                    `<button class="btn-next" onclick="finishQuiz()">Nộp Bài 🌊</button>` :
+                    `<button class="btn-next" onclick="nextQuestion()">Tiếp Theo 🦋</button>`
                 }
                 </div>
             `;
@@ -689,3 +662,4 @@
 </body>
 
 </html>
+
