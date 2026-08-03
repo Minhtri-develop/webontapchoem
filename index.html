@@ -476,9 +476,17 @@
             shuffledQuestions = shuffleArray(questionsData).map(q => {
                 const optsWithFlag = q.options.map((opt, i) => ({
                     text: opt,
-                    isCorrect: i === q.correct
+                    isCorrect: i === q.correct,
+                    origIdx: i
                 }));
-                const shuffledOpts = shuffleArray(optsWithFlag);
+                let shuffledOpts;
+                if (optsWithFlag.length > 1) {
+                    do {
+                        shuffledOpts = shuffleArray(optsWithFlag);
+                    } while (shuffledOpts.some((opt, idx) => opt.origIdx === idx));
+                } else {
+                    shuffledOpts = optsWithFlag;
+                }
                 return {
                     ...q,
                     options: shuffledOpts.map(o => o.text),
