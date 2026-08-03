@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 
 <head>
@@ -270,8 +270,12 @@
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
         }
 
+        .review-item.correct {
+            border: 2px solid #86efac;
+        }
+
         .review-item.incorrect {
-            border: 2px solid #caf0fe;
+            border: 2px solid #fca5a5;
         }
 
         .review-question {
@@ -559,48 +563,48 @@
             if (currentQuestion >= shuffledQuestions.length) {
                 // Results screen
                 const percentage = Math.round((results.correct / results.total) * 100);
-                let reviewHTML = '<div class="review-section"><h3 style="margin-bottom: 20px; color: #75caff; text-align: center;">Chi Tiết Các Câu Sai 🌧️</h3>';
-                let hasIncorrect = false;
+                let reviewHTML = '<div class="review-section"><h3 style="margin-bottom: 20px; color: #75caff; text-align: center;">Chi Tiết Tất Cả Các Câu 📝</h3>';
 
                 shuffledQuestions.forEach((q, idx) => {
                     const userAnswer = answers[q.id];
                     const isCorrect = userAnswer === q.correct;
+                    const userAnswerText = userAnswer !== undefined ? q.options[userAnswer] : 'Không trả lời';
+                    const correctAnswerText = q.options[q.correct];
 
-                    if (!isCorrect) {
-                        hasIncorrect = true;
-                        const userAnswerText = userAnswer !== undefined ? q.options[userAnswer] : 'Không trả lời';
-                        const correctAnswerText = q.options[q.correct];
+                    let optionsListHTML = '<ul style="list-style-type: none; padding-left: 0; margin-top: 15px; margin-bottom: 15px;">';
+                    q.options.forEach((opt, optIdx) => {
+                        let optStyle = "padding: 8px 12px; margin: 6px 0; border-radius: 12px; font-size: 14px; font-weight: 600;";
+                        if (optIdx === q.correct) {
+                            optStyle += " background-color: #f0fdf4; border: 1px solid #86efac; color: #166534;";
+                        } else if (optIdx === userAnswer && !isCorrect) {
+                            optStyle += " background-color: #fef2f2; border: 1px solid #fca5a5; color: #991b1b;";
+                        } else {
+                            optStyle += " background-color: #f8fafc; border: 1px solid #e2e8f0; color: #64748b;";
+                        }
+                        optionsListHTML += `<li style="${optStyle}">${String.fromCharCode(65 + optIdx)}. ${opt}</li>`;
+                    });
+                    optionsListHTML += '</ul>';
 
-                        let optionsListHTML = '<ul style="list-style-type: none; padding-left: 0; margin-top: 15px; margin-bottom: 15px;">';
-                        q.options.forEach((opt, optIdx) => {
-                            let optStyle = "padding: 8px 12px; margin: 6px 0; border-radius: 12px; font-size: 14px; font-weight: 600;";
-                            if (optIdx === q.correct) {
-                                optStyle += " background-color: #f0fdf4; border: 1px solid #86efac; color: #166534;";
-                            } else if (optIdx === userAnswer) {
-                                optStyle += " background-color: #fef2f2; border: 1px solid #fca5a5; color: #991b1b;";
-                            } else {
-                                optStyle += " background-color: #f8fafc; border: 1px solid #e2e8f0; color: #64748b;";
-                            }
-                            optionsListHTML += `<li style="${optStyle}">${String.fromCharCode(65 + optIdx)}. ${opt}</li>`;
-                        });
-                        optionsListHTML += '</ul>';
-
-                        reviewHTML += `
-                            <div class="review-item incorrect">
-                                <div class="review-question" style="font-size: 15px;">Câu ${idx + 1}: ${q.text}</div>
-                                ${optionsListHTML}
-                                <div class="review-answer">
-                                    <span class="answer-your" style="color: #991b1b;">❌ Lựa chọn của người đẹp: ${userAnswerText}</span><br>
-                                    <span class="answer-correct" style="color: #166534;">✅ Đáp án đúng: ${correctAnswerText}</span>
-                                </div>
-                            </div>
+                    let statusAnswerHTML = '';
+                    if (isCorrect) {
+                        statusAnswerHTML = `<span class="answer-correct" style="color: #166534;">✅ Lựa chọn của người đẹp: ${userAnswerText} (Chính xác!)</span>`;
+                    } else {
+                        statusAnswerHTML = `
+                            <span class="answer-your" style="color: #991b1b;">❌ Lựa chọn của người đẹp: ${userAnswerText}</span><br>
+                            <span class="answer-correct" style="color: #166534;">✅ Đáp án đúng: ${correctAnswerText}</span>
                         `;
                     }
-                });
 
-                if (!hasIncorrect) {
-                    reviewHTML += '<div style="text-align: center; padding: 20px; color: #75caff; font-weight: 700; font-size: 18px;">Chúc mừng bé yêu! Em đã trả lời đúng tất cả các câu hỏi nhaaa 🥰🎉🩵</div>';
-                }
+                    reviewHTML += `
+                        <div class="review-item ${isCorrect ? 'correct' : 'incorrect'}">
+                            <div class="review-question" style="font-size: 15px;">Câu ${idx + 1}: ${q.text}</div>
+                            ${optionsListHTML}
+                            <div class="review-answer">
+                                ${statusAnswerHTML}
+                            </div>
+                        </div>
+                    `;
+                });
 
                 reviewHTML += '</div>';
 
