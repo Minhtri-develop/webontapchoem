@@ -31,6 +31,33 @@
             box-shadow: 0 15px 35px rgba(230, 190, 255, 0.4);
             padding: 40px;
             border: 3px solid #fff;
+            animation: fadeZoomIn 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+        }
+
+        @keyframes fadeZoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .start-screen, .question-section, .results-container, .header {
+            animation: slideUpFade 0.4s ease-out forwards;
         }
 
         .header {
