@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 
 <head>
@@ -469,7 +469,18 @@
         }
 
         function startQuiz() {
-            shuffledQuestions = shuffleArray(questionsData);
+            shuffledQuestions = shuffleArray(questionsData).map(q => {
+                const optsWithFlag = q.options.map((opt, i) => ({
+                    text: opt,
+                    isCorrect: i === q.correct
+                }));
+                const shuffledOpts = shuffleArray(optsWithFlag);
+                return {
+                    ...q,
+                    options: shuffledOpts.map(o => o.text),
+                    correct: shuffledOpts.findIndex(o => o.isCorrect)
+                };
+            });
             quizStarted = true;
             answers = {};
             currentQuestion = 0;
@@ -535,7 +546,7 @@
             if (!quizStarted) {
                 app.innerHTML = `
                     <div class="start-screen">
-                        <h1>🦋 Chúc người đẹp ôn tốt nhó  🦋</h1>
+                        <h1>🌸 Chúc người đẹp ôn tốt nhó  🌸</h1>
                         <p>Tổng cộng ${questionsData.length} câu hỏi 🐳<br><small style="color:#9adeff;">Chúc ẻm may mắn  ✨</small></p>
                         <button class="btn-restart" onclick="startQuiz()">Bắt Đầu Thi </button>
                     </div>
@@ -650,7 +661,7 @@
                     <button class="btn-prev" onclick="prevQuestion()" ${currentQuestion === 0 ? 'disabled' : ''}>☁️ Trước</button>
                     ${currentQuestion === shuffledQuestions.length - 1 ?
                     `<button class="btn-next" onclick="finishQuiz()">Nộp Bài 🌊</button>` :
-                    `<button class="btn-next" onclick="nextQuestion()">Tiếp Theo 🦋</button>`
+                    `<button class="btn-next" onclick="nextQuestion()">Tiếp Theo 🌸</button>`
                 }
                 </div>
             `;
